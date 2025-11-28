@@ -1,0 +1,96 @@
+import React from "react";
+
+// -------------------- Reusable Components --------------------
+
+// Button Component
+function Button({ text, color = "blue", onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      style={{
+        backgroundColor: color,
+        padding: "10px 16px",
+        borderRadius: "6px",
+        color: "white",
+        border: "none",
+        cursor: "pointer",
+        marginTop: "8px"
+      }}
+    >
+      {text}
+    </button>
+  );
+}
+
+// Input Component
+function Input({ placeholder, borderColor = "black" }) {
+  return (
+    <input
+      placeholder={placeholder}
+      style={{
+        padding: "10px",
+        border: `2px solid ${borderColor}`,
+        borderRadius: "6px",
+        width: "100%",
+        marginBottom: "10px"
+      }}
+    />
+  );
+}
+
+// Card Component
+function Card({ title, bg = "#f5f5f5", children }) {
+  return (
+    <div
+      style={{
+        background: bg,
+        padding: "20px",
+        borderRadius: "10px",
+        marginBottom: "20px",
+        boxShadow: "0 2px 6px rgba(0,0,0,0.2)"
+      }}
+    >
+      <h2>{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+// -------------------- Pages Using Components --------------------
+
+// Home Page
+function HomePage() {
+  return (
+    <Card title="Home Page" bg="#e6f2ff">
+      <Input placeholder="Search..." borderColor="blue" />
+      <Button text="Search" color="blue" onClick={() => alert("Searching...")} />
+    </Card>
+  );
+}
+
+// Profile Page
+function ProfilePage() {
+  return (
+    <Card title="Profile Page" bg="#fff0cc">
+      <Input placeholder="Enter your name..." borderColor="orange" />
+      <Button
+        text="Update Profile"
+        color="orange"
+        onClick={() => alert("Profile Updated!")}
+      />
+    </Card>
+  );
+}
+
+// -------------------- Main App --------------------
+
+export default function App() {
+  return (
+    <div style={{ padding: "30px", fontFamily: "Arial" }}>
+      <h1>Reusable UI Component Library Demo</h1>
+
+      <HomePage />
+      <ProfilePage />
+    </div>
+  );
+}
